@@ -16,6 +16,10 @@
                 </button>
             </form>
         </section>
+        <div class="hire-chat-invite" aria-hidden="true">
+            <strong>Are you curious about Harshita?</strong>
+            <span>Get your answers through her portfolio assistant.</span>
+        </div>
         <button type="button" class="hire-chat-launch" aria-expanded="false" aria-controls="hire-chat-panel">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.1-4.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
             Portfolio Assistant
@@ -23,6 +27,7 @@
     document.body.append(root);
     const panel = root.querySelector('.hire-chat-panel');
     const launch = root.querySelector('.hire-chat-launch');
+    const invite = root.querySelector('.hire-chat-invite');
     const messages = root.querySelector('.hire-chat-messages');
     const form = root.querySelector('form');
     const input = root.querySelector('input');
@@ -67,6 +72,7 @@
     messages.append(suggestions);
     function toggle(open) {
         panel.hidden = !open;
+        invite.hidden = open;
         launch.setAttribute('aria-expanded', String(open));
         (open ? input : launch).focus({ preventScroll: true });
     }

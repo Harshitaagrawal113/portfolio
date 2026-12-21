@@ -5,6 +5,16 @@
 .hire-chat button:focus-visible, .hire-chat input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .hire-chat-launch { display: flex; align-items: center; gap: .6rem; padding: .75rem 1.2rem; border: 1px solid var(--hp-border-btn); border-radius: 50vw; background: var(--clr-fg); box-shadow: var(--shadow); font-weight: 500; }
 .hire-chat-launch:hover { background: var(--clr-bg); }
+.hire-chat-invite { position: absolute; bottom: calc(100% + .8rem); right: 0; width: min(16rem, calc(100vw - 2rem)); padding: .9rem 1rem; background: var(--clr-fg); border: 1px solid var(--hp-border-btn); border-radius: 16px; box-shadow: var(--shadow); pointer-events: none; animation: hire-invite-in .5s ease-out both; }
+.hire-chat-invite[hidden] { display: none; }
+.hire-chat-invite::after { content: ""; position: absolute; right: 1.5rem; bottom: -.35rem; width: .65rem; height: .65rem; background: var(--clr-fg); border-right: 1px solid var(--hp-border-btn); border-bottom: 1px solid var(--hp-border-btn); transform: rotate(45deg); }
+.hire-chat-invite strong, .hire-chat-invite span { display: block; }
+.hire-chat-invite strong { font-size: .95rem; font-weight: 600; }
+.hire-chat-invite span { margin-top: .25rem; color: #606465; font-size: .78rem; line-height: 1.45; }
+.hire-chat-launch { transition: transform .2s ease, box-shadow .2s ease; }
+.hire-chat-launch:hover { transform: translateY(-2px); box-shadow: 0 5px 18px #21232424; }
+@keyframes hire-invite-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .hire-chat-invite { animation: none; } .hire-chat-launch { transition: none; } }
 .hire-chat-launch svg, .hire-chat-send svg { width: 1.25rem; height: 1.25rem; }
 .hire-chat-panel { position: absolute; bottom: calc(100% + .75rem); right: 0; width: min(24rem, calc(100vw - 2rem)); height: min(34rem, calc(100dvh - 6rem)); display: flex; flex-direction: column; overflow: hidden; background: var(--clr-fg); border: 1px solid var(--hp-border-btn); border-radius: 20px; box-shadow: 0 8px 32px #21232425; }
 .hire-chat-panel[hidden] { display: none; }

@@ -8,7 +8,7 @@
                 <div><strong>Hire Me AI</strong><small>Ask about Harshita</small></div>
                 <button type="button" class="hire-chat-close" aria-label="Close chat">×</button>
             </header>
-            <div class="hire-chat-messages" role="log" aria-live="polite"></div>
+            <div class="hire-chat-messages" role="log" aria-live="polite" tabindex="0" data-lenis-prevent></div>
             <form class="hire-chat-form">
                 <input class="hire-chat-input" aria-label="Your question" placeholder="Ask a question…" maxlength="1000" required>
                 <button class="hire-chat-send" type="submit" aria-label="Send question">
@@ -28,6 +28,17 @@
     const input = root.querySelector('input');
     const send = root.querySelector('.hire-chat-send');
     let busy = false;
+    panel.setAttribute('data-lenis-prevent', '');
+    panel.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
+    panel.addEventListener('touchmove', event => event.stopPropagation(), { passive: true });
+    function plainAnswer(text) {
+        return text
+            .replace(/\*\*([^*]+)\*\*/g, '$1')
+            .replace(/\*([^*\n]+)\*/g, '$1')
+            .replace(/^\s*[*#]+\s*/gm, '')
+            .replace(/\*/g, '')
+            .trim();
+    }
     function message(text, role) {
         const bubble = document.createElement('div');
         bubble.className = 'hire-chat-message ' + role;
@@ -77,7 +88,7 @@
             if (!response.ok) throw new Error('request failed');
             const data = await response.json();
             if (typeof data.answer !== 'string' || !data.answer.trim()) throw new Error('empty answer');
-            pending.textContent = data.answer;
+            pending.textContent = plainAnswer(data.answer);
         } catch {
             pending.textContent = api
                 ? "I couldn’t connect right now. Please try again or use the email link in Socials."

@@ -54,7 +54,7 @@
         messages.scrollTop = messages.scrollHeight;
         return bubble;
     }
-    message("Hi! I’m Harshita’s portfolio assistant. Ask me about her skills, projects or education.", 'assistant');
+    message("Hi, I’m Tukur, Harshita’s portfolio assistant. Curious about her skills, projects or education? I can answer that. How may I help you?", 'assistant');
     const suggestions = document.createElement('div');
     suggestions.className = 'hire-chat-suggestions';
     for (const question of ['What are her skills?', 'Tell me about her projects', 'What is her education?']) {

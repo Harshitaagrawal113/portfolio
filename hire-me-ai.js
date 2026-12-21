@@ -3,9 +3,9 @@
     const root = document.createElement('div');
     root.className = 'hire-chat';
     root.innerHTML = `
-        <section class="hire-chat-panel" id="hire-chat-panel" role="region" aria-label="Hire Me AI chat" hidden>
+        <section class="hire-chat-panel" id="hire-chat-panel" role="region" aria-label="Portfolio Assistant chat" hidden>
             <header class="hire-chat-header">
-                <div><strong>Hire Me AI</strong><small>Ask about Harshita</small></div>
+                <div><strong>Portfolio Assistant</strong><small>Ask about Harshita</small></div>
                 <button type="button" class="hire-chat-close" aria-label="Close chat">×</button>
             </header>
             <div class="hire-chat-messages" role="log" aria-live="polite" tabindex="0" data-lenis-prevent></div>
@@ -18,7 +18,7 @@
         </section>
         <button type="button" class="hire-chat-launch" aria-expanded="false" aria-controls="hire-chat-panel">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.1-4.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
-            Hire Me AI
+            Portfolio Assistant
         </button>`;
     document.body.append(root);
     const panel = root.querySelector('.hire-chat-panel');

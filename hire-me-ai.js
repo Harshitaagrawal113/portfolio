@@ -29,7 +29,14 @@
     const send = root.querySelector('.hire-chat-send');
     let busy = false;
     panel.setAttribute('data-lenis-prevent', '');
-    panel.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
+    panel.addEventListener('wheel', event => {
+        event.stopPropagation();
+        if (event.ctrlKey) return;
+        event.preventDefault();
+        if (!messages.contains(event.target)) return;
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? messages.clientHeight : 1;
+        messages.scrollTop += event.deltaY * unit;
+    }, { passive: false });
     panel.addEventListener('touchmove', event => event.stopPropagation(), { passive: true });
     function plainAnswer(text) {
         return text

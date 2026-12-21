@@ -13,6 +13,7 @@
 .hire-chat-header small { display: block; font-size: .78rem; color: #606465; }
 .hire-chat-close { width: 2rem; height: 2rem; border: 1px solid var(--hp-border-btn); background: var(--clr-bg); border-radius: 50%; font-size: 1.3rem !important; line-height: 1; }
 .hire-chat-messages { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 1rem; display: flex; flex-direction: column; gap: .7rem; }
+html:has(.hire-chat-panel:not([hidden])), html:has(.hire-chat-panel:not([hidden])) body { overflow: hidden !important; }
 .hire-chat-message, .hire-chat-suggestions { flex-shrink: 0; }
 .hire-chat-message { max-width: 90%; padding: .65rem .85rem; border-radius: 14px; font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
 .hire-chat-message.assistant { align-self: flex-start; background: var(--clr-bg); border: 1px solid var(--hp-border-btn); }

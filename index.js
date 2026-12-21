@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const lenis = new Lenis();
+    window.portfolioLenis = lenis;
 
     function raf(time) {
         lenis.raf(time)

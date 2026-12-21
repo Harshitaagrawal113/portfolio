@@ -61,7 +61,12 @@
     function toggle(open) {
         panel.hidden = !open;
         launch.setAttribute('aria-expanded', String(open));
-        (open ? input : launch).focus();
+        if (open) {
+            window.portfolioLenis?.stop();
+        } else {
+            window.portfolioLenis?.start();
+        }
+        (open ? input : launch).focus({ preventScroll: true });
     }
     launch.addEventListener('click', () => toggle(panel.hidden));
     root.querySelector('.hire-chat-close').addEventListener('click', () => toggle(false));
